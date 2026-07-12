@@ -241,6 +241,13 @@
             z-index: 3;
         }
 
+        .fret-cells-container {
+            display: flex;
+            flex-grow: 1;
+            height: 100%;
+            position: relative;
+        }
+
         /* Mute/Open Selector Box */
         .string-status-cell {
             width: 60px;
@@ -274,7 +281,6 @@
 
         /* Fret notes trigger cells */
         .fret-cell {
-            flex: 1;
             position: relative;
             cursor: pointer;
             display: flex;
@@ -320,8 +326,7 @@
         /* Fret numbers row */
         .fret-numbers {
             display: flex;
-            margin-left: 60px;
-            min-width: 840px;
+            min-width: 900px;
             padding-top: 10px;
             font-size: 0.85rem;
             color: var(--text-muted);
@@ -329,7 +334,6 @@
         }
 
         .fret-number {
-            flex: 1;
             text-align: center;
         }
 
@@ -1092,6 +1096,7 @@
             dynamicCells.forEach(c => c.remove());
 
             const baseNotes = TUNING_PRESETS[currentTuning];
+            const relativeFretPositions = calculateFretPositions(12);
 
             // Build rows for each of the 6 strings (from string 1 to 6)
             for (let s = 0; s < 6; s++) {
@@ -1120,12 +1125,23 @@
                 });
                 row.appendChild(statusCell);
 
+                // Add sub-container to hold the tapered fret cells
+                const cellsContainer = document.createElement("div");
+                cellsContainer.className = "fret-cells-container";
+                row.appendChild(cellsContainer);
+
                 // Add 12 frets for this string
                 for (let f = 1; f <= 12; f++) {
                     const cell = document.createElement("div");
                     cell.className = "fret-cell";
                     cell.dataset.string = s;
                     cell.dataset.fret = f;
+
+                    const prevPos = f === 1 ? 0 : relativeFretPositions[f - 2];
+                    const currPos = relativeFretPositions[f - 1];
+                    const widthPercent = (currPos - prevPos) * 100;
+                    cell.style.width = `${widthPercent}%`;
+                    cell.style.flex = `0 0 ${widthPercent}%`;
 
                     cell.addEventListener("click", () => {
                         initAudio();
@@ -1147,10 +1163,37 @@
                         updateResults();
                     });
 
-                    row.appendChild(cell);
+                    cellsContainer.appendChild(cell);
                 }
 
                 fretboard.appendChild(row);
+            }
+
+            // Build fret numbers row dynamically to align with tapered spacing
+            const numbersRow = document.getElementById("fret-numbers");
+            numbersRow.innerHTML = "";
+            
+            // Nut spacer corresponding to status cell
+            const nutLabel = document.createElement("div");
+            nutLabel.className = "fret-number";
+            nutLabel.style.width = "60px";
+            nutLabel.style.flex = "0 0 60px";
+            nutLabel.textContent = "Spacer";
+            nutLabel.style.visibility = "hidden"; // hidden spacer
+            numbersRow.appendChild(nutLabel);
+
+            // 12 Fret number labels aligned to tapered cells
+            for (let f = 1; f <= 12; f++) {
+                const prevPos = f === 1 ? 0 : relativeFretPositions[f - 2];
+                const currPos = relativeFretPositions[f - 1];
+                const widthPercent = (currPos - prevPos) * 100;
+
+                const label = document.createElement("div");
+                label.className = "fret-number";
+                label.style.width = `${widthPercent}%`;
+                label.style.flex = `0 0 ${widthPercent}%`;
+                label.textContent = f.toString();
+                numbersRow.appendChild(label);
             }
 
             // Draw fret lines (fret wires)
@@ -1160,7 +1203,6 @@
             // Calculate absolute position ratio for frets to render tapered spacing.
             // Width of fretboard right of nut is 100% of remaining.
             const fretboardWidth = 840; // min-width of frets part
-            const relativeFretPositions = calculateFretPositions(12);
 
             relativeFretPositions.forEach(pos => {
                 const wire = document.createElement("div");
