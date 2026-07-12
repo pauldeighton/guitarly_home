@@ -15,9 +15,9 @@
         rel="stylesheet">
     <style>
         :root {
-            --fret-board-wood: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
-            --fret-wire: linear-gradient(90deg, #94a3b8 0%, #cbd5e1 50%, #94a3b8 100%);
-            --string-color: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 50%, #475569 100%);
+            --fret-board-wood: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            --fret-wire: linear-gradient(180deg, #94a3b8 0%, #cbd5e1 50%, #94a3b8 100%);
+            --string-color: linear-gradient(90deg, #e2e8f0 0%, #94a3b8 50%, #475569 100%);
             --marker-glow: 0 0 15px rgba(59, 130, 246, 0.8), 0 0 5px rgba(59, 130, 246, 0.5);
             --marker-active-bg: #3b82f6;
             --accent-success: #10b981;
@@ -50,13 +50,45 @@
             margin: 0 auto;
         }
 
+        /* Split Workspace */
+        .workspace-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+            align-items: start;
+        }
+
+        @media (min-width: 768px) {
+            .workspace-split {
+                grid-template-columns: 280px 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Left Column: Fretboard */
+        .fretboard-column-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Right Column: Dashboard */
+        .dashboard-column-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
         /* Controls Panel */
         .controls-card {
             background: var(--glass);
             border: 1px solid var(--glass-border);
             border-radius: 16px;
             padding: 20px;
-            margin-bottom: 30px;
             backdrop-filter: blur(10px);
             display: flex;
             flex-wrap: wrap;
@@ -118,169 +150,170 @@
             gap: 10px;
         }
 
-        /* Fretboard Container */
-        .fretboard-outer {
-            width: 100%;
-            overflow-x: auto;
+        /* Vertical Fretboard Outer */
+        .fretboard-outer-vertical {
+            display: flex;
+            gap: 12px;
             background: #0b0f19;
             border-radius: 16px;
             border: 1px solid var(--glass-border);
-            padding: 20px 10px;
-            margin-bottom: 40px;
+            padding: 24px 16px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            scrollbar-width: thin;
-            scrollbar-color: var(--glass-border) transparent;
+            width: 250px;
+            position: relative;
         }
 
-        .fretboard-outer::-webkit-scrollbar {
-            height: 6px;
+        /* Fret numbers vertical column */
+        .fret-numbers-vertical {
+            display: flex;
+            flex-direction: column;
+            width: 28px;
+            height: 550px; /* height of vertical fretboard */
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
         }
 
-        .fretboard-outer::-webkit-scrollbar-thumb {
-            background-color: var(--glass-border);
-            border-radius: 3px;
+        .fret-number-vertical {
+            text-align: right;
+            padding-right: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            color: var(--text-muted);
+            font-weight: 700;
         }
 
-        .fretboard {
-            display: grid;
-            grid-template-rows: repeat(6, 48px);
-            min-width: 900px;
+        /* Fretboard Vertical Neck */
+        .fretboard-vertical {
+            flex-grow: 1;
+            height: 550px;
             position: relative;
             background: var(--fret-board-wood);
-            border-radius: 4px;
+            border-radius: 6px;
             overflow: hidden;
-            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: row;
         }
 
-        /* Nut / Open strings column */
-        .nut-column {
+        /* Nut Line (horizontal at top of neck) */
+        .nut-line-vertical {
             position: absolute;
-            left: 55px;
-            top: 0;
-            bottom: 0;
-            width: 8px;
+            left: 0;
+            right: 0;
+            top: 48px;
+            height: 8px;
             background: #e2e8f0;
-            box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 1px 4px rgba(255, 255, 255, 0.4);
             z-index: 5;
         }
 
-        /* Strings layer */
-        .string-lines {
+        /* Horizontal Fret Wires */
+        .fret-wires-vertical {
             position: absolute;
-            left: 60px;
+            left: 0;
             right: 0;
-            top: 0;
-            bottom: 0;
-            pointer-events: none;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 24px 0;
-            z-index: 2;
-        }
-
-        .string-line {
-            width: 100%;
-            background: var(--string-color);
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-        }
-
-        /* Fret lines layer */
-        .fret-wires {
-            position: absolute;
-            left: 60px;
-            right: 0;
-            top: 0;
+            top: 56px; /* start after nut */
             bottom: 0;
             pointer-events: none;
             z-index: 1;
         }
 
-        .fret-wire {
+        .fret-wire-vertical {
             position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 3px;
+            left: 0;
+            right: 0;
+            height: 3px;
             background: var(--fret-wire);
-            box-shadow: 1px 0 3px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
         }
 
-        /* Fret markers (dots) */
-        .fret-markers {
+        /* Fret Markers (dots in center of neck) */
+        .fret-markers-vertical {
             position: absolute;
-            left: 60px;
+            left: 0;
             right: 0;
-            top: 0;
+            top: 56px; /* start after nut */
             bottom: 0;
             pointer-events: none;
             z-index: 0;
         }
 
-        .fret-marker {
+        .fret-marker-vertical {
             position: absolute;
             width: 12px;
             height: 12px;
             background: rgba(255, 255, 255, 0.25);
             border-radius: 50%;
-            top: 50%;
+            left: 50%;
             transform: translate(-50%, -50%);
         }
 
-        .fret-marker.double-dot {
+        .fret-marker-vertical.double-dot {
             width: 10px;
             height: 10px;
             background: rgba(255, 255, 255, 0.25);
             border-radius: 50%;
-            transform: translateX(-50%);
+            transform: translate(-50%, -50%);
         }
 
-        /* Interactive Grid cells */
-        .fretboard-row {
+        /* Interactive String Columns */
+        .fretboard-row-vertical {
+            flex: 1;
             display: flex;
+            flex-direction: column;
+            height: 100%;
             position: relative;
             z-index: 3;
         }
 
-        .fret-cells-container {
-            display: flex;
-            flex-grow: 1;
-            height: 100%;
-            position: relative;
-        }
-
-        /* Mute/Open Selector Box */
-        .string-status-cell {
-            width: 60px;
+        /* String Status Cell (at top of each column) */
+        .string-status-cell-vertical {
+            height: 48px;
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
             background: rgba(15, 23, 42, 0.6);
-            border-right: 2px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
             cursor: pointer;
             user-select: none;
             font-weight: 800;
             font-size: 1.1rem;
             transition: background 0.3s, color 0.3s;
+            position: relative;
         }
 
-        .string-status-cell.open-status {
+        .string-status-cell-vertical.open-status {
             color: var(--accent-success);
         }
 
-        .string-status-cell.muted-status {
+        .string-status-cell-vertical.muted-status {
             color: #ef4444;
         }
 
-        .string-status-cell.fretted-status {
+        .string-status-cell-vertical.fretted-status {
             color: var(--text-muted);
         }
 
-        .string-status-cell:hover {
+        .string-status-cell-vertical:hover {
             background: rgba(255, 255, 255, 0.05);
         }
 
-        /* Fret notes trigger cells */
-        .fret-cell {
+        /* Fret cells container (vertical stack) */
+        .fret-cells-container-vertical {
+            display: flex;
+            flex-direction: column;
+            height: calc(100% - 48px);
+            width: 100%;
+            position: relative;
+            padding-top: 8px; /* offset matching nut height */
+        }
+
+        /* Clickable fret cell */
+        .fret-cell-vertical {
+            width: 100%;
             position: relative;
             cursor: pointer;
             display: flex;
@@ -288,13 +321,13 @@
             justify-content: center;
         }
 
-        .fret-cell:hover::after {
+        .fret-cell-vertical:hover::after {
             content: '';
             position: absolute;
-            top: 4px;
-            bottom: 4px;
-            left: 4px;
-            right: 4px;
+            top: 2px;
+            bottom: 2px;
+            left: 2px;
+            right: 2px;
             background: rgba(255, 255, 255, 0.05);
             border-radius: 4px;
             pointer-events: none;
@@ -321,33 +354,22 @@
         .note-marker.open-note {
             background: var(--accent-success);
             box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+            width: 24px;
+            height: 24px;
+            font-size: 0.7rem;
         }
 
-        /* Fret numbers row */
-        .fret-numbers {
-            display: flex;
-            min-width: 900px;
-            padding-top: 10px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .fret-number {
-            text-align: center;
-        }
-
-        /* Results Layout */
-        .results-section {
+        /* Results Split Grid */
+        .results-section-split {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 30px;
-            margin-bottom: 60px;
+            gap: 20px;
         }
 
-        @media (min-width: 768px) {
-            .results-section {
+        @media (min-width: 992px) {
+            .results-section-split {
                 grid-template-columns: 1.2fr 0.8fr;
+                gap: 24px;
             }
         }
 
@@ -531,7 +553,6 @@
             border: 1px solid rgba(59, 130, 246, 0.15);
             border-radius: 16px;
             padding: 20px;
-            margin-bottom: 40px;
             font-size: 0.95rem;
             color: var(--text-muted);
         }
@@ -574,91 +595,84 @@
             <p>Select frets on the interactive neck to identify guitar chords. Play individual notes, change tunings, and hear the full chord strummed.</p>
         </header>
 
-        <!-- Controls panel -->
-        <div class="controls-card">
-            <div class="control-group">
-                <span class="control-label">Tuning:</span>
-                <select id="tuning-select" class="select-input">
-                    <option value="standard">Standard (E A D G B E)</option>
-                    <option value="drop_d">Drop D (D A D G B E)</option>
-                    <option value="dadgad">DADGAD (D A D G A D)</option>
-                    <option value="half_step_down">Half-Step Down (E♭ A♭ D♭ G♭ B♭ E♭)</option>
-                    <option value="open_g">Open G (D G D G B D)</option>
-                    <option value="open_d">Open D (D A D F♯ A D)</option>
-                </select>
-            </div>
+        <!-- Split pane layout -->
+        <div class="workspace-split">
+            <!-- Left Pane: Vertical Fretboard -->
+            <div class="fretboard-column-left">
+                <div class="fretboard-outer-vertical">
+                    <!-- Fret number labels vertical down the side -->
+                    <div id="fret-numbers" class="fret-numbers-vertical"></div>
 
-            <div class="control-group">
-                <label class="checkbox-container">
-                    <input type="checkbox" id="autoplay-check" checked>
-                    <span>Play sound on click</span>
-                </label>
-            </div>
-
-            <div class="btn-group">
-                <button id="clear-btn" class="btn btn-secondary btn-small">Clear Fretboard</button>
-                <button id="play-chord-btn" class="btn btn-primary btn-small" disabled>Strum Chord</button>
-            </div>
-        </div>
-
-        <!-- Fretboard section -->
-        <div class="fretboard-outer">
-            <div id="guitar-fretboard" class="fretboard">
-                <!-- Overlay layers -->
-                <div class="nut-column"></div>
-                <div id="string-lines" class="string-lines"></div>
-                <div id="fret-wires" class="fret-wires"></div>
-                <div id="fret-markers" class="fret-markers"></div>
-
-                <!-- Row data generated dynamically -->
-            </div>
-            <!-- Fret number labels underneath -->
-            <div id="fret-numbers" class="fret-numbers">
-                <div class="fret-number" style="max-width: 60px; min-width: 60px;">Nut</div>
-                <div class="fret-number">1</div>
-                <div class="fret-number">2</div>
-                <div class="fret-number">3</div>
-                <div class="fret-number">4</div>
-                <div class="fret-number">5</div>
-                <div class="fret-number">6</div>
-                <div class="fret-number">7</div>
-                <div class="fret-number">8</div>
-                <div class="fret-number">9</div>
-                <div class="fret-number">10</div>
-                <div class="fret-number">11</div>
-                <div class="fret-number">12</div>
-            </div>
-        </div>
-
-        <!-- Results section -->
-        <div class="results-section">
-            <!-- Chord result display card -->
-            <div id="result-display" class="result-card">
-                <div class="result-empty">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M8 12h8"></path>
-                        <path d="M12 8v8"></path>
-                    </svg>
-                    <h3>No Notes Selected</h3>
-                    <p>Select frets on two or more strings to identify the chord.</p>
-                </div>
-            </div>
-
-            <!-- Alternative Matches list -->
-            <div class="matches-sidebar">
-                <h3>Alternative Matches</h3>
-                <div id="matches-list" style="display: flex; flex-direction: column; gap: 10px;">
-                    <div style="color: var(--text-muted); font-size: 0.95rem; font-style: italic; padding: 10px;">
-                        No other matches found yet.
+                    <!-- Fretboard itself -->
+                    <div id="guitar-fretboard" class="fretboard-vertical">
+                        <!-- Dynamic overlays -->
+                        <div class="nut-line-vertical"></div>
+                        <div id="fret-wires" class="fret-wires-vertical"></div>
+                        <div id="fret-markers" class="fret-markers-vertical"></div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="info-card">
-            <h4>💡 Chord Identification Tips</h4>
-            <p>Chords are identified using pitch-class analysis. By checking different notes as roots, the engine can find standard major/minor triads, 7th chords, suspensions, power chords, and more. If a chord is played with a note in the bass other than the root (e.g. C major with an E on the lowest string), it will be correctly identified as an inversion (like C/E). Power chords (5ths) require at least 2 distinct notes, and full triads require 3.</p>
+            <!-- Right Pane: Dashboard & Results -->
+            <div class="dashboard-column-right">
+                <!-- Controls card -->
+                <div class="controls-card">
+                    <div class="control-group">
+                        <span class="control-label">Tuning:</span>
+                        <select id="tuning-select" class="select-input">
+                            <option value="standard">Standard (E A D G B E)</option>
+                            <option value="drop_d">Drop D (D A D G B E)</option>
+                            <option value="dadgad">DADGAD (D A D G A D)</option>
+                            <option value="half_step_down">Half-Step Down (E♭ A♭ D♭ G♭ B♭ E♭)</option>
+                            <option value="open_g">Open G (D G D G B D)</option>
+                            <option value="open_d">Open D (D A D F♯ A D)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="autoplay-check" checked>
+                            <span>Play sound on click</span>
+                        </label>
+                    </div>
+
+                    <div class="btn-group">
+                        <button id="clear-btn" class="btn btn-secondary btn-small">Clear Fretboard</button>
+                        <button id="play-chord-btn" class="btn btn-primary btn-small" disabled>Strum Chord</button>
+                    </div>
+                </div>
+
+                <!-- Results split container -->
+                <div class="results-section-split">
+                    <!-- Primary result -->
+                    <div id="result-display" class="result-card">
+                        <div class="result-empty">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12h8"></path>
+                                <path d="M12 8v8"></path>
+                            </svg>
+                            <h3>No Notes Selected</h3>
+                            <p>Select frets on two or more strings to identify the chord.</p>
+                        </div>
+                    </div>
+
+                    <!-- Alternate matches -->
+                    <div class="matches-sidebar">
+                        <h3>Alternative Matches</h3>
+                        <div id="matches-list" style="display: flex; flex-direction: column; gap: 10px;">
+                            <div style="color: var(--text-muted); font-size: 0.95rem; font-style: italic; padding: 10px;">
+                                No other matches found yet.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>💡 Chord Identification Tips</h4>
+                    <p>Chords are identified using pitch-class analysis. By checking different notes as roots, the engine can find standard major/minor triads, 7th chords, suspensions, power chords, and more. If a chord is played with a note in the bass other than the root (e.g. C major with an E on the lowest string), it will be correctly identified as an inversion (like C/E). Power chords (5ths) require at least 2 distinct notes, and full triads require 3.</p>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -703,8 +717,6 @@
         };
 
         // Chord Definition Formulas
-        // intervals: semitones from root note (0)
-        // optional: notes that can be omitted (like the 5th) and the chord still holds its identity
         const CHORD_FORMULAS = [
             { name: "Major", suffix: "", intervals: [0, 4, 7], optional: [] },
             { name: "Minor", suffix: "m", intervals: [0, 3, 7], optional: [] },
@@ -902,10 +914,7 @@
                 });
             });
 
-            // Sort matches:
-            // 1. Root position (non-inverted) chords first
-            // 2. High completeness (fewer omitted optional notes) first
-            // 3. Simpler chords (e.g. Major triads before Power chords or complex 9ths)
+            // Sort matches
             matches.sort((a, b) => {
                 if (a.isInverted !== b.isInverted) {
                     return a.isInverted ? 1 : -1; // Root position preferred
@@ -913,7 +922,6 @@
                 if (a.completeness !== b.completeness) {
                     return b.completeness - a.completeness; // Complete chords preferred
                 }
-                // Triads/7ths prioritized
                 return a.formula.intervals.length - b.formula.intervals.length;
             });
 
@@ -995,7 +1003,6 @@
                 return;
             }
 
-            // Display primary match details
             renderPrimaryMatch(matches[0], matches);
         }
 
@@ -1005,10 +1012,7 @@
             const fullName = rootName + match.formula.suffix + (match.isInverted ? "/" + getFormattedNoteName(match.bassNotePitchClass, match.root) : "");
             const typeDesc = match.isInverted ? `${match.formula.name} (Inverted)` : match.formula.name;
 
-            // Generate notes list with functions
             let notesHTML = "";
-            
-            // Deduplicate pitch classes for listing chord components, ordered starting from the root
             const intervalsSorted = [...match.formula.intervals].sort((a,b) => a - b);
             
             intervalsSorted.forEach(semitone => {
@@ -1016,7 +1020,6 @@
                 const noteName = getFormattedNoteName(notePC, match.root);
                 const isRoot = semitone === 0;
 
-                // Check if this chord note is active in user selection
                 const isPlayed = getActiveNotes().some(n => n.pitchClass === notePC);
 
                 if (isPlayed) {
@@ -1071,13 +1074,9 @@
                         <span class="match-details-btn">Select →</span>
                     `;
 
-                    // Clicking an alternative match swaps it to the primary slot!
                     item.addEventListener("click", () => {
-                        // Swap alt with primary match
                         const newMatches = [alt, ...allMatches.filter((_, i) => i !== (idx + 1))];
                         renderPrimaryMatch(newMatches[0], newMatches);
-                        
-                        // Set active styling on sidebar items
                         document.querySelectorAll(".match-item").forEach(el => el.classList.remove("active"));
                         item.classList.add("active");
                     });
@@ -1087,30 +1086,30 @@
             }
         }
 
-        // Draw and update Fretboard UI
+        // Draw and update Fretboard UI (Vertical configuration)
         function buildFretboard() {
             const fretboard = document.getElementById("guitar-fretboard");
             
-            // Clear prior dynamic cells (keep overlay tags)
-            const dynamicCells = fretboard.querySelectorAll(".fretboard-row");
-            dynamicCells.forEach(c => c.remove());
+            // Clear prior dynamic columns
+            const dynamicRows = fretboard.querySelectorAll(".fretboard-row-vertical");
+            dynamicRows.forEach(c => c.remove());
 
             const baseNotes = TUNING_PRESETS[currentTuning];
             const relativeFretPositions = calculateFretPositions(12);
 
-            // Build rows for each of the 6 strings (from string 1 to 6)
-            for (let s = 0; s < 6; s++) {
-                const row = document.createElement("div");
-                row.className = "fretboard-row";
+            // Render columns: low E (string 6, s=5) to high E (string 1, s=0)
+            // Leftmost column is string index 5, rightmost column is string index 0.
+            for (let s = 5; s >= 0; s--) {
+                const column = document.createElement("div");
+                column.className = "fretboard-row-vertical";
 
-                // String Status Selector (Mute X / Open O / Fretted)
+                // String Status Selector at the top
                 const statusCell = document.createElement("div");
-                statusCell.className = "string-status-cell";
+                statusCell.className = "string-status-cell-vertical";
                 updateStatusCellLabel(statusCell, s);
 
                 statusCell.addEventListener("click", () => {
                     initAudio();
-                    // Cycle: Fretted/Selected -> Muted (-1) -> Open (0) -> Muted (-1)
                     if (fretboardState[s] === -1) {
                         fretboardState[s] = 0; // Play Open string
                         if (document.getElementById("autoplay-check").checked) {
@@ -1123,42 +1122,55 @@
                     renderNoteMarkers();
                     updateResults();
                 });
-                row.appendChild(statusCell);
+                column.appendChild(statusCell);
 
-                // Add sub-container to hold the tapered fret cells
+                // Add absolute vertical string line inside this column
+                const stringLine = document.createElement("div");
+                stringLine.className = "string-line-vertical";
+                // String gauge sizes: 6th string thickest (3.5px) down to 1st string thinnest (1px)
+                const gauge = 1.0 + (s * 0.5);
+                stringLine.style.width = `${gauge}px`;
+                stringLine.style.left = `calc(50% - ${gauge/2}px)`;
+                stringLine.style.position = "absolute";
+                stringLine.style.top = "48px"; // start after status cell
+                stringLine.style.bottom = "0";
+                stringLine.style.background = "var(--string-color)";
+                stringLine.style.zIndex = "2";
+                stringLine.style.pointerEvents = "none";
+                column.appendChild(stringLine);
+
+                // Add vertical fret cells container
                 const cellsContainer = document.createElement("div");
-                cellsContainer.className = "fret-cells-container";
-                row.appendChild(cellsContainer);
+                cellsContainer.className = "fret-cells-container-vertical";
+                column.appendChild(cellsContainer);
 
-                // Add 12 frets for this string
+                // Add 12 frets for this string running vertically
                 for (let f = 1; f <= 12; f++) {
                     const cell = document.createElement("div");
-                    cell.className = "fret-cell";
+                    cell.className = "fret-cell-vertical";
                     cell.dataset.string = s;
                     cell.dataset.fret = f;
 
                     const prevPos = f === 1 ? 0 : relativeFretPositions[f - 2];
                     const currPos = relativeFretPositions[f - 1];
-                    const widthPercent = (currPos - prevPos) * 100;
-                    cell.style.width = `${widthPercent}%`;
-                    cell.style.flex = `0 0 ${widthPercent}%`;
+                    const heightPercent = (currPos - prevPos) * 100;
+                    cell.style.height = `${heightPercent}%`;
+                    cell.style.flex = `0 0 ${heightPercent}%`;
 
                     cell.addEventListener("click", () => {
                         initAudio();
                         const currentFret = fretboardState[s];
 
                         if (currentFret === f) {
-                            // Clicked same note again, toggle off (mute string)
-                            fretboardState[s] = -1;
+                            fretboardState[s] = -1; // toggle off (mute)
                         } else {
-                            // Clicked new fret, activate note
-                            fretboardState[s] = f;
+                            fretboardState[s] = f; // toggle on (fret)
                             if (document.getElementById("autoplay-check").checked) {
                                 playTone(baseNotes[s] + f);
                             }
                         }
                         
-                        updateStatusCellLabel(row.querySelector(".string-status-cell"), s);
+                        updateStatusCellLabel(column.querySelector(".string-status-cell-vertical"), s);
                         renderNoteMarkers();
                         updateResults();
                     });
@@ -1166,94 +1178,74 @@
                     cellsContainer.appendChild(cell);
                 }
 
-                fretboard.appendChild(row);
+                fretboard.appendChild(column);
             }
 
-            // Build fret numbers row dynamically to align with tapered spacing
-            const numbersRow = document.getElementById("fret-numbers");
-            numbersRow.innerHTML = "";
+            // Build fret numbers vertically on the left
+            const numbersCol = document.getElementById("fret-numbers");
+            numbersCol.innerHTML = "";
             
-            // Nut spacer corresponding to status cell
-            const nutLabel = document.createElement("div");
-            nutLabel.className = "fret-number";
-            nutLabel.style.width = "60px";
-            nutLabel.style.flex = "0 0 60px";
-            nutLabel.textContent = "Spacer";
-            nutLabel.style.visibility = "hidden"; // hidden spacer
-            numbersRow.appendChild(nutLabel);
+            // Spacer matching height of status cell + nut line (48px + 8px = 56px)
+            const spacerLabel = document.createElement("div");
+            spacerLabel.style.height = "56px";
+            spacerLabel.style.flex = "0 0 56px";
+            spacerLabel.style.visibility = "hidden";
+            numbersCol.appendChild(spacerLabel);
 
-            // 12 Fret number labels aligned to tapered cells
+            // 12 Fret number labels aligned to tapered vertical cell heights
             for (let f = 1; f <= 12; f++) {
                 const prevPos = f === 1 ? 0 : relativeFretPositions[f - 2];
                 const currPos = relativeFretPositions[f - 1];
-                const widthPercent = (currPos - prevPos) * 100;
+                const heightPercent = (currPos - prevPos) * 100;
 
                 const label = document.createElement("div");
-                label.className = "fret-number";
-                label.style.width = `${widthPercent}%`;
-                label.style.flex = `0 0 ${widthPercent}%`;
+                label.className = "fret-number-vertical";
+                label.style.height = `${heightPercent}%`;
+                label.style.flex = `0 0 ${heightPercent}%`;
                 label.textContent = f.toString();
-                numbersRow.appendChild(label);
+                numbersCol.appendChild(label);
             }
 
-            // Draw fret lines (fret wires)
+            // Draw horizontal fret lines (fret wires)
             const wiresLayer = document.getElementById("fret-wires");
             wiresLayer.innerHTML = "";
-            // Grid columns: 60px status cell, then frets 1 to 12.
-            // Calculate absolute position ratio for frets to render tapered spacing.
-            // Width of fretboard right of nut is 100% of remaining.
-            const fretboardWidth = 840; // min-width of frets part
 
             relativeFretPositions.forEach(pos => {
                 const wire = document.createElement("div");
-                wire.className = "fret-wire";
-                wire.style.left = `${pos * 100}%`;
+                wire.className = "fret-wire-vertical";
+                wire.style.top = `${pos * 100}%`;
                 wiresLayer.appendChild(wire);
             });
 
-            // Draw fretboard string lines
-            const stringsLayer = document.getElementById("string-lines");
-            stringsLayer.innerHTML = "";
-            for (let s = 0; s < 6; s++) {
-                const line = document.createElement("div");
-                line.className = "string-line";
-                // String gauge sizes: 6th string thickest (3.5px) at the bottom, 1st string thinnest (1px) at the top
-                const gauge = 1.0 + (s * 0.5);
-                line.style.height = `${gauge}px`;
-                stringsLayer.appendChild(line);
-            }
-
-            // Draw fret markers (inlays)
-            // Markers are usually on frets 3, 5, 7, 9 (single) and 12 (double)
+            // Draw fretboard markers (inlays in vertical center of neck)
             const markersLayer = document.getElementById("fret-markers");
             markersLayer.innerHTML = "";
             const markerFrets = [3, 5, 7, 9, 12];
             
             markerFrets.forEach(fretNum => {
-                // Position marker in the middle of the fret space
                 const posStart = fretNum === 1 ? 0 : relativeFretPositions[fretNum - 2];
                 const posEnd = relativeFretPositions[fretNum - 1];
                 const middlePos = (posStart + posEnd) / 2;
 
                 if (fretNum === 12) {
-                    // Double dots at fret 12
+                    // Double dots horizontally offset
                     const dot1 = document.createElement("div");
-                    dot1.className = "fret-marker double-dot";
-                    dot1.style.left = `${middlePos * 100}%`;
-                    dot1.style.top = "28%";
+                    dot1.className = "fret-marker-vertical double-dot";
+                    dot1.style.top = `${middlePos * 100}%`;
+                    dot1.style.left = "30%";
 
                     const dot2 = document.createElement("div");
-                    dot2.className = "fret-marker double-dot";
-                    dot2.style.left = `${middlePos * 100}%`;
-                    dot2.style.top = "72%";
+                    dot2.className = "fret-marker-vertical double-dot";
+                    dot2.style.top = `${middlePos * 100}%`;
+                    dot2.style.left = "70%";
 
                     markersLayer.appendChild(dot1);
                     markersLayer.appendChild(dot2);
                 } else {
-                    // Single dot
+                    // Single dot in absolute horizontal center (50%)
                     const dot = document.createElement("div");
-                    dot.className = "fret-marker";
-                    dot.style.left = `${middlePos * 100}%`;
+                    dot.className = "fret-marker-vertical";
+                    dot.style.top = `${middlePos * 100}%`;
                     markersLayer.appendChild(dot);
                 }
             });
@@ -1265,18 +1257,16 @@
         function calculateFretPositions(numFrets) {
             const positions = [];
             let currentPosition = 0;
-            // standard rule of 18 (exact constant is 17.817)
             const scale = 1;
             let remainingScale = scale;
             
             for (let i = 1; i <= numFrets; i++) {
-                const fretWidth = remainingScale / 17.817;
-                currentPosition += fretWidth;
-                remainingScale -= fretWidth;
-                positions.push(currentPosition / scale); // normalize
+                const fretHeight = remainingScale / 17.817;
+                currentPosition += fretHeight;
+                remainingScale -= fretHeight;
+                positions.push(currentPosition / scale);
             }
             
-            // Normalize to make fret 12 end exactly at 100% of visual boundary
             const maxVal = positions[positions.length - 1];
             return positions.map(p => p / maxVal);
         }
@@ -1286,32 +1276,33 @@
             const fret = fretboardState[stringIdx];
             if (fret === -1) {
                 cell.textContent = "×";
-                cell.className = "string-status-cell muted-status";
+                cell.className = "string-status-cell-vertical muted-status";
             } else if (fret === 0) {
                 cell.textContent = "○";
-                cell.className = "string-status-cell open-status";
+                cell.className = "string-status-cell-vertical open-status";
             } else {
                 cell.textContent = fret.toString();
-                cell.className = "string-status-cell fretted-status";
+                cell.className = "string-status-cell-vertical fretted-status";
             }
         }
 
         // Draw note circle labels over active frets
         function renderNoteMarkers() {
             const baseNotes = TUNING_PRESETS[currentTuning];
-            
-            // Clear existing note markers
             document.querySelectorAll(".note-marker").forEach(m => m.remove());
 
-            // Render markers for each string based on active fretboardState
             const fretboard = document.getElementById("guitar-fretboard");
-            const rows = fretboard.querySelectorAll(".fretboard-row");
+            const columns = fretboard.querySelectorAll(".fretboard-row-vertical");
 
             for (let s = 0; s < 6; s++) {
                 const fret = fretboardState[s];
+                // DOM columns order is left-to-right (s=5 down to s=0)
+                // Hence: DOM index is 5 - s
+                const colEl = columns[5 - s];
+                if (!colEl) continue;
+
                 if (fret === 0) {
-                    // Render "Open" string note marker in status cell
-                    const statusCell = rows[s].querySelector(".string-status-cell");
+                    const statusCell = colEl.querySelector(".string-status-cell-vertical");
                     const marker = document.createElement("div");
                     marker.className = "note-marker open-note";
                     
@@ -1320,8 +1311,7 @@
                     marker.textContent = getFormattedNoteName(notePC);
                     statusCell.appendChild(marker);
                 } else if (fret > 0) {
-                    // Render fretted note marker in appropriate fret cell
-                    const cell = rows[s].querySelector(`.fret-cell[data-fret="${fret}"]`);
+                    const cell = colEl.querySelector(`.fret-cell-vertical[data-fret="${fret}"]`);
                     if (cell) {
                         const marker = document.createElement("div");
                         marker.className = "note-marker";
@@ -1337,13 +1327,11 @@
 
         // Setup Event Listeners
         document.addEventListener("DOMContentLoaded", () => {
-            // Build initial standard fretboard
             buildFretboard();
 
             // Tuning selection changed
             document.getElementById("tuning-select").addEventListener("change", (e) => {
                 currentTuning = e.target.value;
-                // Rebuild and update markers and calculations
                 buildFretboard();
                 updateResults();
             });
@@ -1352,10 +1340,10 @@
             document.getElementById("clear-btn").addEventListener("click", () => {
                 fretboardState = [-1, -1, -1, -1, -1, -1];
                 
-                // Update cell displays
-                const statusCells = document.querySelectorAll(".string-status-cell");
+                const statusCells = document.querySelectorAll(".string-status-cell-vertical");
                 statusCells.forEach((cell, idx) => {
-                    updateStatusCellLabel(cell, idx);
+                    const s = 5 - idx;
+                    updateStatusCellLabel(cell, s);
                 });
 
                 renderNoteMarkers();
