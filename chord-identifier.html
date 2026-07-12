@@ -1175,8 +1175,8 @@
             for (let s = 0; s < 6; s++) {
                 const line = document.createElement("div");
                 line.className = "string-line";
-                // String gauge sizes: 6th string thickest (3.5px) down to 1st string thinnest (1px)
-                const gauge = 3.5 - (s * 0.5);
+                // String gauge sizes: 6th string thickest (3.5px) at the bottom, 1st string thinnest (1px) at the top
+                const gauge = 1.0 + (s * 0.5);
                 line.style.height = `${gauge}px`;
                 stringsLayer.appendChild(line);
             }
