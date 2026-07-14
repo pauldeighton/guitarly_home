@@ -569,6 +569,36 @@
             border-bottom: 2px solid var(--primary);
             padding-bottom: 4px;
         }
+
+        /* App Export Button styles */
+        .app-export-btn {
+            margin-top: 20px;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            color: white;
+            cursor: pointer;
+        }
+
+        .app-export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+            background: linear-gradient(135deg, var(--primary-hover) 0%, #1e40af 100%);
+        }
+
+        .app-export-btn:active {
+            transform: translateY(0);
+        }
     </style>
 </head>
 
@@ -1040,10 +1070,13 @@
                     <div class="notes-list">
                         ${notesHTML}
                     </div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">
+                    <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">
                         <strong>Root:</strong> ${rootName} | 
                         <strong>Spelling:</strong> ${match.formula.intervals.map(s => getFormattedNoteName((match.root + s) % 12, match.root)).join(' - ')}
                     </div>
+                    <button class="app-export-btn" onclick="exportChordToGuitarly('${fullName}')">
+                        <span>🎸 Practice in Guitarly App</span>
+                    </button>
                 </div>
             `;
 
@@ -1325,6 +1358,49 @@
             }
         }
 
+        // Export Chord configuration to Guitarly App
+        async function exportChordToGuitarly(chordName) {
+            const keyRoot = chordName.match(/^[A-G](?:#|b)?/)?.[0] || "C";
+            const track = {
+                n: "Web: " + chordName,
+                k: keyRoot,
+                cs: [
+                    {
+                        c: chordName,
+                        b: 4
+                    }
+                ]
+            };
+
+            try {
+                const jsonStr = JSON.stringify(track);
+                
+                // Compress JSON using browser-native Zlib Deflate
+                const blob = new Blob([jsonStr], { type: 'application/json' });
+                const compressedStream = blob.stream().pipeThrough(new CompressionStream('deflate'));
+                const response = new Response(compressedStream);
+                const arrayBuffer = await response.arrayBuffer();
+                const bytes = new Uint8Array(arrayBuffer);
+                
+                // Base64 URL-safe conversion
+                let binaryStr = "";
+                for (let i = 0; i < bytes.length; i++) {
+                    binaryStr += String.fromCharCode(bytes[i]);
+                }
+                const base64 = btoa(binaryStr)
+                    .replace(/\+/g, '-')
+                    .replace(/\//g, '_')
+                    .replace(/=+$/, '');
+
+                // Fire the Android Intent URL for App Link
+                const intentUrl = `intent://share?mix=${base64}#Intent;scheme=guitarly;package=g9.guitarly;end`;
+                window.location.href = intentUrl;
+            } catch (e) {
+                console.error("Export failed:", e);
+                window.location.href = "https://play.google.com/store/apps/details?id=g9.guitarly";
+            }
+        }
+
         // Setup Event Listeners
         document.addEventListener("DOMContentLoaded", () => {
             buildFretboard();
@@ -1355,6 +1431,40 @@
                 strumChord();
             });
         });
+    </script>
+
+    <!-- Smart App Promotion Banner -->
+    <div id="app-promo-banner" class="app-promo-banner">
+        <div class="app-promo-content">
+            <span class="app-promo-icon">🎸</span>
+            <div class="app-promo-text">
+                <h4>Guitarly for Android</h4>
+                <p>Master backing tracks, scales, and practice tools.</p>
+            </div>
+        </div>
+        <div class="app-promo-actions">
+            <a href="https://play.google.com/store/apps/details?id=g9.guitarly" class="app-promo-btn">GET APP</a>
+            <button class="app-promo-close" onclick="dismissBanner()">&times;</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            const isDismissed = localStorage.getItem('dismissGuitarlyAppPromo');
+            
+            if (isAndroid && !isDismissed) {
+                // Smooth entry delay
+                setTimeout(() => {
+                    document.getElementById('app-promo-banner').classList.add('visible');
+                }, 1000);
+            }
+        });
+
+        function dismissBanner() {
+            document.getElementById('app-promo-banner').classList.remove('visible');
+            localStorage.setItem('dismissGuitarlyAppPromo', 'true');
+        }
     </script>
 </body>
 

@@ -210,6 +210,40 @@
 
         setInterval(rotateTitle, 5000); // Change title every 5 seconds
     </script>
+
+    <!-- Smart App Promotion Banner -->
+    <div id="app-promo-banner" class="app-promo-banner">
+        <div class="app-promo-content">
+            <span class="app-promo-icon">🎸</span>
+            <div class="app-promo-text">
+                <h4>Guitarly for Android</h4>
+                <p>Master backing tracks, scales, and practice tools.</p>
+            </div>
+        </div>
+        <div class="app-promo-actions">
+            <a href="https://play.google.com/store/apps/details?id=g9.guitarly" class="app-promo-btn">GET APP</a>
+            <button class="app-promo-close" onclick="dismissBanner()">&times;</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            const isDismissed = localStorage.getItem('dismissGuitarlyAppPromo');
+            
+            if (isAndroid && !isDismissed) {
+                // Smooth entry delay
+                setTimeout(() => {
+                    document.getElementById('app-promo-banner').classList.add('visible');
+                }, 1000);
+            }
+        });
+
+        function dismissBanner() {
+            document.getElementById('app-promo-banner').classList.remove('visible');
+            localStorage.setItem('dismissGuitarlyAppPromo', 'true');
+        }
+    </script>
 </body>
 
 </html>
