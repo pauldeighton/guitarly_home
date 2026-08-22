@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitar Solo for iOS | Track Share & Backing Tracks</title>
+    <meta name="description" content="Open custom shared tracks in Guitar Solo for iOS (iPhone & iPad).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0d12;
+            --card-bg: rgba(22, 26, 36, 0.75);
+            --border-color: rgba(255, 140, 0, 0.25);
+            --primary-orange: #ff8c00;
+            --text-main: #f3f4f6;
+            --text-sub: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background-image: radial-gradient(circle at 50% 20%, rgba(255, 140, 0, 0.15) 0%, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 36px 28px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 140, 0, 0.12);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            padding: 8px 18px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .logo-text span {
+            color: var(--primary-orange);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        p.subtitle {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            background: linear-gradient(135deg, #ff8c00 0%, #e65100 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.35);
+            margin-bottom: 16px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+    </style>
+    <script>
+        const SCHEME_IOS = "guitarsolo";
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const mix = urlParams.get('mix');
+
+            if (mix) {
+                const iosUrl = SCHEME_IOS + '://share?mix=' + encodeURIComponent(mix);
+                window.location.href = iosUrl;
+            }
+        });
+
+        function openIOSApp() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const mix = urlParams.get('mix') || '';
+            window.location.href = SCHEME_IOS + '://share?mix=' + encodeURIComponent(mix);
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo-badge">
+            <span>🍎</span>
+            <div class="logo-text">Guitar Solo <span>iOS</span></div>
+        </div>
+
+        <h1>Guitar Solo for iOS</h1>
+        <p class="subtitle">Custom Backing Tracks & Technique Training on iPhone & iPad</p>
+
+        <button onclick="openIOSApp()" class="btn">
+            ▶ Open in Guitar Solo App
+        </button>
+
+        <a href="https://apps.apple.com/app/id6801060836" class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);">
+            🍎 Download on Apple App Store
+        </a>
+
+        <div class="info-box">
+            If you have the Guitar Solo iOS app installed on your device, clicking "Open" will launch the app and load the backing track automatically.
+        </div>
+    </div>
+</body>
+
+</html>
