@@ -7,17 +7,15 @@
       "namespace": "android_app",
       "package_name": "g9.guitarly",
       "sha256_cert_fingerprints": [
-        "62:C2:6B:32:BD:03:6E:3F:34:CF:7E:76:56:BF:52:6F:76:26:C0:9A:3A:2A:C4:AA:18:C2:2B:44:C4:61:11:22",
         "49:26:3F:6B:31:1A:C2:0B:71:99:87:37:A2:DF:97:B7:BF:3E:56:12:62:35:65:E6:DD:4C:0F:15:BB:82:4B:01",
-        "29:F7:DB:7E:55:95:2D:5A:0E:18:47:42:59:93:1A:47:EF:0A:5F:F9:87:59:82:2A:8F:83:0E:42:48:80:D9:F5",
+        "62:C2:6B:32:BD:03:6E:3F:34:CF:7E:76:56:BF:52:6F:76:26:C0:9A:3A:2A:C4:AA:18:C2:2B:44:C4:61:11:22",
         "29:F7:DB:7E:55:95:2D:5A:0E:18:47:42:59:93:1A:47:EF:0A:5C:F9:87:59:82:2A:8F:83:0E:42:48:80:D9:F5"
       ]
     }
   },
   {
     "relation": [
-      "delegate_permission/common.handle_all_urls",
-      "delegate_permission/common.get_login_creds"
+      "delegate_permission/common.handle_all_urls"
     ],
     "target": {
       "namespace": "android_app",
@@ -30,8 +28,7 @@
   },
   {
     "relation": [
-      "delegate_permission/common.handle_all_urls",
-      "delegate_permission/common.get_login_creds"
+      "delegate_permission/common.handle_all_urls"
     ],
     "target": {
       "namespace": "android_app",
@@ -44,8 +41,7 @@
   },
   {
     "relation": [
-      "delegate_permission/common.handle_all_urls",
-      "delegate_permission/common.get_login_creds"
+      "delegate_permission/common.handle_all_urls"
     ],
     "target": {
       "namespace": "android_app",
