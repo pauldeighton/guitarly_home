@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guitar Solo — Backing Track & Fretboard Trainer for iOS & Android</title>
-    <meta name="description" content="The complete backing track workbench and interactive fretboard trainer. Jam, build custom chord progressions, and master lead soloing on iPhone, iPad & Android.">
+    <title>Guitarly | Guitar Backing Tracks, Fretboard Trainers & Chord Tools</title>
+    <meta name="description" content="Master guitar backing tracks, fretboard visualization, chord theory, and soloing on iOS & Android. Explore the Guitarly app suite and interactive browser chord finder.">
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;900&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #08090d;
@@ -28,48 +29,50 @@
             --phone-border: rgba(255, 255, 255, 0.12);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-color);
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(255, 127, 0, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 50% 0%, rgba(255, 127, 0, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 85% 30%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
                 radial-gradient(circle at 15% 70%, rgba(255, 69, 0, 0.08) 0%, transparent 45%);
             background-attachment: fixed;
             color: var(--text-primary);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 16px;
+            padding-top: 90px;
+            padding-bottom: 40px;
             -webkit-font-smoothing: antialiased;
         }
 
-        .main-wrapper {
-            max-width: 1080px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 36px;
+        /* Navbar enhancements */
+        .navbar {
+            background: rgba(8, 9, 13, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
 
-        /* Top Header */
-        header {
+        .main-wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+        /* Top Hero Header */
+        header.hero-header {
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 14px;
+            margin-top: 10px;
         }
 
-        .logo {
-            font-size: 44px;
+        .showcase-logo {
+            font-size: 42px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -127,18 +130,18 @@
         }
 
         .hero-tagline {
-            font-size: 20px;
-            font-weight: 700;
+            font-size: 26px;
+            font-weight: 800;
             color: var(--text-primary);
-            max-width: 640px;
-            line-height: 1.4;
+            max-width: 720px;
+            line-height: 1.35;
             margin: 0 auto;
         }
 
         .hero-sub {
-            font-size: 15px;
+            font-size: 16px;
             color: var(--text-secondary);
-            max-width: 580px;
+            max-width: 640px;
             line-height: 1.6;
             margin: 0 auto;
         }
@@ -152,11 +155,6 @@
             text-align: center;
             box-shadow: 0 12px 36px rgba(255, 127, 0, 0.15);
             animation: fadeIn 0.4s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .shared-label {
@@ -213,11 +211,11 @@
             .showcase-card {
                 padding: 32px 20px;
             }
-            .logo {
-                font-size: 36px;
+            .showcase-logo {
+                font-size: 34px;
             }
             .hero-tagline {
-                font-size: 18px;
+                font-size: 20px;
             }
         }
 
@@ -245,7 +243,6 @@
             overflow: hidden;
         }
 
-        /* Dynamic Island */
         .dynamic-island {
             position: absolute;
             top: 19px;
@@ -259,7 +256,6 @@
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
         }
 
-        /* Gloss Reflection Overlay */
         .phone-gloss {
             position: absolute;
             top: 0;
@@ -272,7 +268,6 @@
             z-index: 9;
         }
 
-        /* Carousel Screen Viewport */
         .carousel-viewport {
             width: 100%;
             height: 100%;
@@ -310,7 +305,6 @@
             pointer-events: none;
         }
 
-        /* Carousel Nav Arrows */
         .carousel-btn {
             position: absolute;
             top: 50%;
@@ -357,7 +351,6 @@
             }
         }
 
-        /* Dots Indicator */
         .carousel-dots {
             display: flex;
             align-items: center;
@@ -383,7 +376,7 @@
             box-shadow: 0 0 12px var(--orange-glow);
         }
 
-        /* ─── SLIDE DETAILS & INFO PANEL ─── */
+        /* Slide details panel */
         .showcase-info {
             display: flex;
             flex-direction: column;
@@ -405,25 +398,25 @@
             padding: 5px 12px;
             border-radius: 8px;
             width: fit-content;
+            margin-bottom: 10px;
         }
 
         .slide-title {
-            font-size: 30px;
+            font-size: 28px;
             font-weight: 800;
             color: var(--text-primary);
             line-height: 1.25;
             letter-spacing: -0.5px;
-            min-height: 72px;
+            min-height: 68px;
         }
 
         .slide-desc {
             font-size: 15px;
             line-height: 1.65;
             color: var(--text-secondary);
-            min-height: 75px;
+            min-height: 72px;
         }
 
-        /* Feature Bullet Badges */
         .feature-pills {
             display: flex;
             flex-wrap: wrap;
@@ -443,7 +436,6 @@
             gap: 6px;
         }
 
-        /* ─── DOWNLOAD BUTTONS (iOS & Android) ─── */
         .download-actions {
             display: flex;
             flex-direction: column;
@@ -520,32 +512,7 @@
             letter-spacing: -0.2px;
         }
 
-        .btn-primary {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 16px 20px;
-            border-radius: 16px;
-            font-weight: 800;
-            font-size: 16px;
-            text-decoration: none;
-            background: var(--orange-gradient);
-            color: #ffffff;
-            box-shadow: 0 8px 25px var(--orange-glow);
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .btn-primary:hover {
-            filter: brightness(1.1);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px var(--orange-glow);
-        }
-
-        /* ─── GRID OF FEATURES ─── */
+        /* Features Grid */
         .features-section {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -606,79 +573,305 @@
             line-height: 1.55;
         }
 
-        /* ─── STUDIO SUITE & FOOTER ─── */
-        .studio-suite {
+        /* ─── CHORD FINDER SPOTLIGHT BANNER ─── */
+        .chord-finder-spotlight {
+            background: linear-gradient(135deg, #131d33 0%, #0d1322 100%);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            border-radius: 24px;
+            padding: 32px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            flex-wrap: wrap;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chord-finder-spotlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #3b82f6, #60a5fa);
+        }
+
+        .chord-finder-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 600px;
+        }
+
+        .chord-finder-badge {
+            font-size: 11px;
+            font-weight: 800;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chord-finder-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .chord-finder-desc {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .chord-finder-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .chord-finder-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.5);
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        }
+
+        /* ─── APP SUITE CATALOG SECTION ─── */
+        .suite-section {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .suite-section-header {
+            text-align: center;
+        }
+
+        .suite-section-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .suite-section-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .app-catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .catalog-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 24px;
-            padding: 24px 28px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            text-align: left;
-        }
-
-        .studio-suite-info {
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            transition: all 0.3s ease;
         }
 
-        .studio-suite-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--text-primary);
+        .catalog-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
 
-        .studio-suite-sub {
-            font-size: 13px;
-            color: var(--text-secondary);
+        .catalog-image-wrap {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: #0d1017;
+            position: relative;
         }
 
-        .suite-apps {
+        .catalog-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .catalog-card:hover .catalog-image-wrap img {
+            transform: scale(1.04);
+        }
+
+        .catalog-content {
+            padding: 24px;
             display: flex;
+            flex-direction: column;
             gap: 12px;
-            flex-wrap: wrap;
+            flex-grow: 1;
+            justify-content: space-between;
         }
 
-        .suite-app-pill {
-            background: var(--card-sub-bg);
-            border: 1px solid var(--card-border);
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 600;
+        .catalog-title {
+            font-size: 20px;
+            font-weight: 700;
             color: #ffffff;
+        }
+
+        .catalog-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .catalog-footer {
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        footer {
-            text-align: center;
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 12px;
-        }
-
-        footer a {
+        .catalog-link {
             color: var(--cyan);
+            font-weight: 700;
+            font-size: 14px;
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease;
         }
 
-        footer a:hover {
+        .catalog-link:hover {
+            color: #ffffff;
             text-decoration: underline;
+        }
+
+        .catalog-platform {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* ─── FOOTER ─── */
+        footer.site-footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--card-border);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .footer-grid-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        .footer-col-brand p {
+            margin-top: 14px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 360px;
+        }
+
+        .footer-col-links h4 {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-col-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col-links a:hover {
+            color: var(--cyan);
+        }
+
+        .footer-bottom-bar {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 13px;
         }
     </style>
 </head>
 <body>
 
+    <!-- Main Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo logo-nav">
+                <span class="logo-main">guitar</span><span class="logo-suffix">ly</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#showcase" style="color: var(--orange); font-weight: 700;">★ Guitar Solo</a></li>
+                <li><a href="chord-identifier.html">Chord Finder</a></li>
+                <li><a href="#apps">Our Apps</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="https://apps.apple.com/app/id6801060836" class="btn btn-small" target="_blank" rel="noopener" style="background: #000; border: 1px solid rgba(255,255,255,0.25);">App Store</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=guitar.solo" class="btn btn-small btn-primary" target="_blank" rel="noopener">Google Play</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <div class="main-wrapper">
-        <!-- Main Header -->
-        <header>
-            <div class="logo">
+
+        <!-- Dynamic Shared Track Banner (Active when ?mix=... is in URL) -->
+        <div id="sharedSection" class="shared-section" style="display: none;">
+            <div class="shared-label">🎵 Shared Backing Track Received</div>
+            <div class="track-name" id="trackName">Custom Backing Track</div>
+            <a id="openAppBtn" href="#" class="btn-primary" style="max-width: 380px; margin: 0 auto;">
+                🎸 Open Track in Guitar Solo App
+            </a>
+        </div>
+
+        <!-- Featured App Header -->
+        <header id="showcase" class="hero-header">
+            <div class="showcase-logo">
                 <span class="logo-guitar">guitar</span><span class="logo-solo">SOLO</span>
             </div>
 
@@ -700,15 +893,6 @@
                 Jam with studio rhythm tracks, compose custom chord progressions, and master lead soloing across every scale, CAGED box, and two-handed shred technique.
             </p>
         </header>
-
-        <!-- Dynamic Shared Track Banner (Active when ?mix=... is in URL) -->
-        <div id="sharedSection" class="shared-section" style="display: none;">
-            <div class="shared-label">🎵 Shared Backing Track</div>
-            <div class="track-name" id="trackName">Custom Backing Track</div>
-            <a id="openAppBtn" href="#" class="btn-primary">
-                🎸 Open Track in Guitar Solo App
-            </a>
-        </div>
 
         <!-- Main Showcase Card with Phone Carousel -->
         <main class="showcase-card">
@@ -803,7 +987,7 @@
                             </a>
 
                             <!-- Google Play Store -->
-                            <a href="https://play.google.com/store/apps/details?id=com.guitarly.guitarsolo" class="store-btn android-btn" target="_blank" rel="noopener">
+                            <a href="https://play.google.com/store/apps/details?id=guitar.solo" class="store-btn android-btn" target="_blank" rel="noopener">
                                 <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.411 13.8533 8.082 12 8.082c-1.8533 0-3.5902.329-5.1368.8677L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
                                 <div class="store-text">
                                     <span class="store-sub">Get it on</span>
@@ -867,26 +1051,183 @@
             </div>
         </section>
 
-        <!-- Studio Suite Cross-Promotion -->
-        <section class="studio-suite">
-            <div class="studio-suite-info">
-                <div class="studio-suite-title">Guitarly Studio Professional Ecosystem</div>
-                <div class="studio-suite-sub">Dedicated practice tools engineered for serious guitarists & composers.</div>
+        <!-- Interactive Chord Finder Spotlight Callout -->
+        <section class="chord-finder-spotlight">
+            <div class="chord-finder-info">
+                <span class="chord-finder-badge">🎸 Interactive Browser Tool</span>
+                <h2 class="chord-finder-title">Interactive Guitar Chord Identifier</h2>
+                <p class="chord-finder-desc">
+                    Identify any guitar chord instantly directly in your browser. Click frets on our responsive vertical fretboard, test custom tunings, hear realistic sound playback, and export chord progressions directly to your Guitarly apps.
+                </p>
             </div>
-            <div class="suite-apps">
-                <span class="suite-app-pill">🎸 Guitar Soloist</span>
-                <span class="suite-app-pill">🎛️ Guitar Studio</span>
+            <a href="chord-identifier.html" class="chord-finder-btn">
+                Launch Chord Finder →
+            </a>
+        </section>
+
+        <!-- Guitarly Full App Suite Section -->
+        <section id="apps" class="suite-section">
+            <div class="suite-section-header">
+                <h2>Explore the <span class="logo logo-inline"><span class="logo-main">guitar</span><span class="logo-suffix">ly</span></span> App Suite</h2>
+                <p>Engineered with surgical audio precision and animated fretboards for guitarists of all levels.</p>
+            </div>
+
+            <div class="app-catalog-grid">
+                
+                <!-- App 1: Guitar Solo -->
+                <div class="catalog-card">
+                    <div class="catalog-image-wrap">
+                        <img src="guitar_solo_screenshot_1772020372083.png" alt="Guitar Solo: Backing Tracks & Practice Studio">
+                    </div>
+                    <div class="catalog-content">
+                        <div>
+                            <h3 class="catalog-title">Guitar Solo</h3>
+                            <p class="catalog-desc">
+                                Flagship technique & soloing workbench with CAGED, 3NPS, SoundFont audio engine, and multi-track mixing on iOS & Android.
+                            </p>
+                        </div>
+                        <div class="catalog-footer">
+                            <a href="guitarsolo/index.html" class="catalog-link">View App Details →</a>
+                            <span class="catalog-platform">iOS & Android</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App 2: Guitar Studio -->
+                <div class="catalog-card">
+                    <div class="catalog-image-wrap">
+                        <img src="guitar_studio_screenshot_v2_1772020295093.png" alt="Guitar Studio - Backing Tracks">
+                    </div>
+                    <div class="catalog-content">
+                        <div>
+                            <h3 class="catalog-title">Guitar Studio</h3>
+                            <p class="catalog-desc">
+                                Complete guitar studio with built-in tuner, chorus studio polish, custom track sharing, and full rhythm accompaniment.
+                            </p>
+                        </div>
+                        <div class="catalog-footer">
+                            <a href="guitarstudio/index.html" class="catalog-link">View App Details →</a>
+                            <span class="catalog-platform">Android</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App 3: Guitar Soloist -->
+                <div class="catalog-card">
+                    <div class="catalog-image-wrap">
+                        <img src="guitar_soloist_screenshot_1772020316202.png" alt="Guitar Soloist - Studio">
+                    </div>
+                    <div class="catalog-content">
+                        <div>
+                            <h3 class="catalog-title">Guitar Soloist - Studio</h3>
+                            <p class="catalog-desc">
+                                Instant backing track generator focused on lead guitar practice, songwriting, and real-time fretboard note illumination.
+                            </p>
+                        </div>
+                        <div class="catalog-footer">
+                            <a href="guitarsoloist/index.html" class="catalog-link">View App Details →</a>
+                            <span class="catalog-platform">Android</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App 4: Guitarly -->
+                <div class="catalog-card">
+                    <div class="catalog-image-wrap">
+                        <img src="guitarly_backing_tracks_screenshot_1772020341798.png" alt="Guitarly - Backing Tracks">
+                    </div>
+                    <div class="catalog-content">
+                        <div>
+                            <h3 class="catalog-title"><span class="logo logo-inline"><span class="logo-main">guitar</span><span class="logo-suffix">ly</span></span> - Backing Tracks</h3>
+                            <p class="catalog-desc">
+                                Learn and jam with blues, jazz, and rock chord progressions, YouTube integration, and quick QR code track sharing.
+                            </p>
+                        </div>
+                        <div class="catalog-footer">
+                            <a href="guitarly/index.html" class="catalog-link">View App Details →</a>
+                            <span class="catalog-platform">Android</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App 5: Guitarly Practice -->
+                <div class="catalog-card">
+                    <div class="catalog-image-wrap">
+                        <img src="guitarly_practice_screenshot_1772020402333.png" alt="Guitarly Practice - Learn">
+                    </div>
+                    <div class="catalog-content">
+                        <div>
+                            <h3 class="catalog-title"><span class="logo logo-inline"><span class="logo-main">guitar</span><span class="logo-suffix">ly</span></span> Practice - Learn</h3>
+                            <p class="catalog-desc">
+                                Structured music theory course, chord lessons, and fundamental improvisation exercises with mixable audio backing.
+                            </p>
+                        </div>
+                        <div class="catalog-footer">
+                            <a href="practice/index.html" class="catalog-link">View App Details →</a>
+                            <span class="catalog-platform">Android</span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
 
-        <!-- Footer -->
-        <footer>
-            &copy; 2026 Guitarly Studio &bull; Built with precision for musicians worldwide &bull; <a href="https://apps.apple.com/app/id6801060836" target="_blank" rel="noopener">iOS App Store</a> &bull; <a href="https://play.google.com/store/apps/details?id=com.guitarly.guitarsolo" target="_blank" rel="noopener">Google Play</a>
-        </footer>
     </div>
 
-    <!-- Interactive Carousel Script -->
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid-layout">
+                <div class="footer-col-brand">
+                    <a href="index.html" class="logo logo-nav">
+                        <span class="logo-main">guitar</span><span class="logo-suffix">ly</span>
+                    </a>
+                    <p>Elevating the guitar learning and performance experience through innovative audio engines and visual fretboards.</p>
+                </div>
+                <div class="footer-col-links">
+                    <h4>Guitar Apps</h4>
+                    <ul>
+                        <li><a href="https://apps.apple.com/app/id6801060836" target="_blank" rel="noopener">Guitar Solo (iOS)</a></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=guitar.solo" target="_blank" rel="noopener">Guitar Solo (Android)</a></li>
+                        <li><a href="guitarstudio/index.html">Guitar Studio</a></li>
+                        <li><a href="guitarsoloist/index.html">Guitar Soloist</a></li>
+                        <li><a href="guitarly/index.html">Guitarly</a></li>
+                        <li><a href="practice/index.html">Guitarly Practice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col-links">
+                    <h4>Web Tools & Info</h4>
+                    <ul>
+                        <li><a href="chord-identifier.html">Chord Finder Tool</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="https://play.google.com/store/apps/dev?id=7664260184801180250" target="_blank" rel="noopener">Google Play Developer Profile</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom-bar">
+                &copy; 2026 G9: guitar apps. All rights reserved. &bull; <a href="https://apps.apple.com/app/id6801060836" style="color: var(--cyan); text-decoration: none;">Apple App Store</a> &bull; <a href="https://play.google.com/store/apps/details?id=guitar.solo" style="color: var(--green); text-decoration: none;">Google Play</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Smart App Promotion Banner -->
+    <div id="app-promo-banner" class="app-promo-banner">
+        <div class="app-promo-content">
+            <span class="app-promo-icon">🎸</span>
+            <div class="app-promo-text">
+                <h4 id="promo-banner-title">Guitar Solo</h4>
+                <p id="promo-banner-desc">Master backing tracks, scales, and practice tools.</p>
+            </div>
+        </div>
+        <div class="app-promo-actions">
+            <a id="promo-banner-link" href="https://play.google.com/store/apps/details?id=guitar.solo" class="app-promo-btn">GET APP</a>
+            <button class="app-promo-close" onclick="dismissBanner()">&times;</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
     <script>
+        // ─── Smartphone Carousel Logic ───
         const slideData = [
             {
                 tag: "Feature Spotlight 01",
@@ -898,46 +1239,46 @@
                 tag: "Feature Spotlight 02",
                 title: "Custom Track & Chord Editor",
                 desc: "Build and arrange backing tracks measure-by-measure. Choose chord voicings, set custom scales, and loop tricky sections for focused speed drills.",
-                pills: ["🔄 Custom Progressions", "📐 Chord Voicing Selector", "🔁 Measure Looper"]
+                pills: ["📐 Custom Measure Counts", "🎹 Comprehensive Chord Library", "🔁 Section Looper"]
             },
             {
                 tag: "Feature Spotlight 03",
-                title: "Multi-Track Channel Mixer",
-                desc: "Balance your sound with glowing studio faders and live VU meters. Adjust independent levels for drums, bass, rhythm guitars, and lead instruments.",
-                pills: ["🎛️ Studio Faders", "📊 Dynamic VU Meters", "🎚️ Master Tempo & Gain"]
+                title: "Multi-Track Studio Mixer",
+                desc: "Balance rhythm guitar, bass, lead synth, and drums with individual channel faders, animated VU meters, panning, reverb sends, and stereo chorus.",
+                pills: ["🎚️ 4-Channel Real-Time Console", "🎛️ Reverb & Chorus Effects", "📊 High-Precision VU Meters"]
             },
             {
                 tag: "Feature Spotlight 04",
                 title: "Real-Time Drum Radar Visualizer",
-                desc: "Watch the beat pulse in real time. The circular rhythmic radar visually tracks kick, snare, hi-hat, and cymbal strikes to lock your groove in the pocket.",
-                pills: ["🥁 Circular Visualizer", "⏱️ Sub-beat Tracking", "🎯 Pocket Timing"]
+                desc: "Feel the pocket with an intuitive radar display that maps kick, snare, hi-hats, and cymbals in circular sync with the sequencer tempo.",
+                pills: ["🥁 40+ Acoustic Drum Grooves", "🔄 Circular Beat Visualization", "⏱️ 40 - 240 BPM Range"]
             },
             {
                 tag: "Feature Spotlight 05",
-                title: "Instruments & Rhythm Engine",
-                desc: "Select from 40+ drum styles, acoustic and electric guitar voicings, slap and fingered bass, and SoundFont lead instruments for unmatched sonic realism.",
-                pills: ["🎸 Acoustic & Electric Guitars", "🎻 Fingered & Slap Bass", "🥁 40+ Drum Styles"]
+                title: "High-Definition SoundFont Engine",
+                desc: "Authentic instrument rendering powered by FluidSynth. Switch between acoustic dreadnought, warm jazz hollowbody, crunchy overdrive, and funk slap bass.",
+                pills: ["🔊 Ultra-Low Latency Audio", "🎸 Multi-Sampled Guitars", "🎻 Realistic Orchestral Basses"]
             },
             {
                 tag: "Feature Spotlight 06",
-                title: "Studio Preset Library & Sharing",
-                desc: "Jump straight into blues, jazz, and rock presets, or share your custom backing tracks with bandmates via 1-tap deep links across iOS and Android.",
-                pills: ["📚 Curated Presets", "📲 1-Tap Deep Linking", "🤝 iOS & Android Compatible"]
+                title: "Studio Track Library & Instant Sharing",
+                desc: "Save your favorite tracks and instantly generate compact QR codes or share links to send progressions to bandmates across iOS, Android, and Web.",
+                pills: ["📁 Local Track Storage", "🔗 1-Tap Universal Share Links", "📷 QR Code Export"]
             },
             {
                 tag: "Feature Spotlight 07",
                 title: "Daylight & Dark Studio Themes",
-                desc: "Engineered for both dark stage performance and bright outdoor sunlight. Switch themes instantly for optimal fretboard contrast and readability.",
-                pills: ["☀️ Crisp Light Theme", "🌙 Stage Dark Theme", "⚡ High-Contrast UI"]
+                desc: "Optimized high-contrast aesthetics for bright outdoor jamming or dark stage performance. Crisp SVG fretboard markers visible in any lighting.",
+                pills: ["☀️ High-Contrast Daylight Mode", "🌙 Deep OLED Dark Mode", "🎨 Sleek Glassmorphic Design"]
             }
         ];
 
         let currentIndex = 0;
-        let autoPlayTimer = null;
         const totalSlides = slideData.length;
+        let autoPlayTimer = null;
 
         const track = document.getElementById('carouselTrack');
-        const dots = document.querySelectorAll('.dot');
+        const dots = document.querySelectorAll('.carousel-dots .dot');
         const slideTag = document.getElementById('slideTag');
         const slideTitle = document.getElementById('slideTitle');
         const slideDesc = document.getElementById('slideDesc');
@@ -957,7 +1298,7 @@
                 dot.classList.toggle('active', idx === currentIndex);
             });
 
-            // Update info text with subtle transition
+            // Update info text
             const info = slideData[currentIndex];
             slideTag.textContent = info.tag;
             slideTitle.textContent = info.title;
@@ -1054,7 +1395,6 @@
             startAutoPlay();
         });
 
-        // Auto-play Management
         function startAutoPlay() {
             stopAutoPlay();
             autoPlayTimer = setInterval(nextSlide, 5000);
@@ -1083,16 +1423,55 @@
             document.getElementById('sharedSection').style.display = 'block';
             document.getElementById('trackName').innerText = trackNameParam;
 
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
             const appDeepLink = `guitarsolo://track?mix=${encodeURIComponent(mixParam)}&data=${encodeURIComponent(mixParam)}&name=${encodeURIComponent(trackNameParam)}`;
             const openAppBtn = document.getElementById('openAppBtn');
             openAppBtn.href = appDeepLink;
 
-            // Auto-trigger deep link on mobile devices
-            if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+            if (isAndroid) {
+                setTimeout(() => {
+                    window.location.href = `intent://share?mix=${mixParam}#Intent;scheme=guitarly;package=guitar.solo;end`;
+                }, 400);
+            } else if (isIOS) {
                 setTimeout(() => {
                     window.location.href = appDeepLink;
                 }, 400);
             }
+        }
+
+        // ─── Mobile Promo Banner ───
+        document.addEventListener('DOMContentLoaded', function() {
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            const isDismissed = localStorage.getItem('dismissGuitarSoloPromo');
+            
+            const titleEl = document.getElementById('promo-banner-title');
+            const descEl = document.getElementById('promo-banner-desc');
+            const linkEl = document.getElementById('promo-banner-link');
+
+            if (isIOS) {
+                titleEl.textContent = "Guitar Solo for iOS";
+                descEl.textContent = "Download on the Apple App Store";
+                linkEl.href = "https://apps.apple.com/app/id6801060836";
+            } else if (isAndroid) {
+                titleEl.textContent = "Guitar Solo for Android";
+                descEl.textContent = "Get it on Google Play";
+                linkEl.href = "https://play.google.com/store/apps/details?id=guitar.solo";
+            }
+
+            if (!isDismissed) {
+                setTimeout(() => {
+                    const banner = document.getElementById('app-promo-banner');
+                    if (banner) banner.classList.add('visible');
+                }, 1200);
+            }
+        });
+
+        function dismissBanner() {
+            const banner = document.getElementById('app-promo-banner');
+            if (banner) banner.classList.remove('visible');
+            localStorage.setItem('dismissGuitarSoloPromo', 'true');
         }
     </script>
 </body>
